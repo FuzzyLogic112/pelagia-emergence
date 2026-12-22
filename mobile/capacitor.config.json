@@ -1,0 +1,14 @@
+{
+  "appId": "io.pelagia.emergence",
+  "appName": "涌现",
+  "webDir": "www",
+  "backgroundColor": "#03101f",
+  "android": {
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "scrollEnabled": false
+  }
+}

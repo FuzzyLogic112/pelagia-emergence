@@ -1,0 +1,91 @@
+extends SceneTree
+var a
+func _initialize():call_deferred("run")
+func shot(n):
+ for i in 5:await process_frame
+ await RenderingServer.frame_post_draw
+ root.get_texture().get_image().save_png("res://../docs/"+n+".png")
+func run():
+ a=load("res://main.tscn").instantiate()
+ a.test_run=true
+ a.sim.folder="user://atlas_test_"
+ root.add_child(a)
+ assert(a.sim.live.load_blob(FileAccess.get_file_as_bytes("res://../tools/legacy010.pel3")))
+ assert(a.sim.live.get_data(2)[0]==24)
+ a.dispatch("start")
+ a.paused=true
+ await shot("coast")
+ a.dispatch("animals")
+ assert(a.census.size()==144 and a.census[138]>0)
+ await shot("terrestrial")
+ a.dispatch("turn:1")
+ await shot("rotated")
+ a.dispatch("find_form")
+ assert(a.target and a.specimen[-1]==23)
+ await shot("human")
+ a.dispatch("task:4")
+ a.dispatch("start",true)
+ a.ttl=0
+ await shot("settlement")
+ for i in 60:
+  a.sim.step(12)
+  if a.sim.met:break
+ assert(a.sim.met)
+ a.dirty=true
+ await shot("sharing")
+ assert(a.sim.save(2))
+ var group=a.sim.humans.duplicate()
+ a.sim.step(48)
+ assert(a.sim.restore(2) and a.sim.humans==group)
+ a.dispatch("task:1")
+ a.dispatch("start",true)
+ a.dispatch("pause")
+ for day in 1500:
+  a.sim.step(12)
+  if a.sim.live.get_data(18)[138]>0:break
+ a.dirty=true
+ a.dispatch("atlas")
+ a.dispatch("form:0")
+ await shot("atlas")
+ a.dispatch("form:23")
+ await shot("natural")
+ assert(a.census[141]>0 and a.census[142]==0 and a.census[143]==0)
+ print("Natural human first step ",a.census[140]," live at ",a.sim.stats[0])
+ a.dispatch("find_form")
+ assert(int(a.specimen[-1])==23 and a.specimen[2]>1)
+ await shot("evolved")
+ a.dispatch("atlas")
+ a.dispatch("back")
+ a.dispatch("tab:5")
+ await shot("lineage")
+ a.dispatch("tab:7")
+ await shot("timeline")
+ a.dispatch("tab:1")
+ a.sim.live.bytes(10,3,16000,16000,6)
+ a.sim.fork()
+ for i in 24:
+  if i==14:a.sim.live.bytes(10,2,16000,16000,10)
+  a.dispatch("atlas")
+  a.dispatch("form:"+str(i))
+  a.dispatch("place_form")
+  assert(a.brush==7+i)
+  a.focus=Vector2(13+i%4*2,14+((i%12)/4)*2)
+  a.paint(a.field.view)
+  a.dispatch("atlas")
+  assert(a.census[i*6+4]>0)
+  a.dispatch("find_form")
+  assert(a.target and int(a.specimen[-1])==i and a.tab==2)
+  if i==5:await shot("medusa")
+  if i==9:await shot("shrimp")
+ a.dispatch("atlas")
+ a.dispatch("form:11")
+ await shot("catalog")
+ var census=a.census.duplicate()
+ assert(a.sim.save(3))
+ a.sim.step(12)
+ assert(a.sim.restore(3))
+ assert(a.sim.live.get_data(18)==census)
+ a.sim.rewind()
+ for i in 24:assert(a.sim.live.get_data(18)[6*i+4]==0)
+ print("PASS PEL3, 24 atlas entries, placements, tracking, save and branch rewind")
+ quit()

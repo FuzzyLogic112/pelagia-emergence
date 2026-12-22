@@ -1,0 +1,21 @@
+name: Core regression
+on:
+  push:
+    branches: [main]
+    paths: ['native/**', 'tools/legacy*', 'tools/check.cmd', 'tools/msvc.cmd', '.github/workflows/core.yml']
+  pull_request:
+    paths: ['native/**', 'tools/legacy*', 'tools/check.cmd', 'tools/msvc.cmd', '.github/workflows/core.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test simulation and saved games
+        shell: cmd
+        run: tools\check.cmd

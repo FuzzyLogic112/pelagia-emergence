@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>涌现 · 潮生</title>
+  <defs>
+    <radialGradient id="sea" cx=".45" cy=".43" r=".65">
+      <stop stop-color="#19505b"/><stop offset=".63" stop-color="#092737"/><stop offset="1" stop-color="#03101f"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".5" y2="1">
+      <stop stop-color="#d09b55"/><stop offset=".46" stop-color="#ffefb6"/><stop offset=".8" stop-color="#ebbc70"/><stop offset="1" stop-color="#c28543"/>
+    </linearGradient>
+    <linearGradient id="tide" x2=".2" y2="1">
+      <stop stop-color="#e2fff3"/><stop offset=".56" stop-color="#70d7c9"/><stop offset="1" stop-color="#309799"/>
+    </linearGradient>
+    <path id="ray" d="M249 143 256 94 263 143Z"/>
+    <path id="spark" d="m256 41 5 15 13 5-13 5-5 15-5-15-13-5 13-5Z"/>
+    <g id="rays">
+      <use href="#ray" transform="rotate(18 256 256)"/><use href="#ray" transform="rotate(36 256 256)"/><use href="#ray" transform="rotate(54 256 256)"/><use href="#ray" transform="rotate(72 256 256)"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="url(#sea)"/>
+  <g stroke="url(#gold)" fill="none">
+    <path stroke-width="5" d="M222 64A195 195 0 0 0 62 270M290 64A195 195 0 0 1 450 270"/>
+    <circle cx="256" cy="256" r="212" opacity=".38"/>
+  </g>
+  <g fill="url(#gold)">
+    <use href="#spark"/><use href="#spark" transform="rotate(180 256 256)"/>
+    <use href="#ray"/><use href="#rays"/><use href="#rays" transform="translate(512 0) scale(-1 1)"/>
+    <path d="M157 250a99 99 0 0 1 198-4c-74 52-140-25-198 4Z"/>
+    <path d="M68 306c108-120 207 34 328-79C292 385 173 220 68 306Z"/>
+    <path d="M115 362c86-54 173 73 296-21-97 138-220 14-296 21Z"/>
+  </g>
+  <path fill="url(#tide)" d="M71 325c121-82 236 79 379-67-99 202-274 35-379 67Zm92 59c52-2 91 35 174 14-74 63-139-1-174-14Z"/>
+</svg>

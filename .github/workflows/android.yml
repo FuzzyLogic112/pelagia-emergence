@@ -1,0 +1,46 @@
+name: Android release build
+on:
+  workflow_dispatch:
+    inputs:
+      web_ref:
+        description: Full Git commit of the tested pelagia-origins Web build
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate source revision
+        env:
+          WEB_REF: ${{ inputs.web_ref }}
+        run: '[[ "$WEB_REF" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          repository: FuzzyLogic112/pelagia-origins
+          ref: ${{ inputs.web_ref }}
+          sparse-checkout: emergence
+          path: build/tested
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 tools/app_native.py android --web build/tested/emergence
+      - name: Assemble unsigned package
+        working-directory: build/mobile/android
+        run: bash gradlew --no-daemon :app:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-unsigned
+          path: build/mobile/android/app/build/outputs/apk/release/*-unsigned.apk
+          if-no-files-found: error
+          retention-days: 3
